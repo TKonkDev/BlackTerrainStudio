@@ -1,8 +1,8 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Squad Actual | Black Terrain Studio</title><meta name=description content="Lead an eleven-soldier infantry squad in Squad Actual. Follow the development of Black Terrain Studio’s tactical strategy game.">
 <style>
-@font-face{font-family:B;src:url(BarlowCondensed_700Bold.ttf)}*{box-sizing:border-box}html{background:#0e1313;color:#f5f2e8;scroll-behavior:smooth;--o:#ff833e;--line:#ffffff32}body,h1,h2,p{margin:0}body{font:17px/1.55 Arial,sans-serif}a{color:inherit;text-decoration:none}header,footer,nav,.brand,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:2vw}header,footer{padding:20px 6vw}.brand{font:22px B;gap:10px;text-transform:uppercase}.brand svg{width:51px}nav a,small,.cta,footer,button{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1.3px}nav a:hover,summary:hover,small,footer a:hover{color:var(--o)}.hero{position:relative;isolation:isolate;min-height:clamp(585px,78vh,870px);display:flex;align-items:center;padding:65px 7vw 100px;background:#101819}.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}.hero:before{background:var(--art,url(patrol-pixel.webp)) center 43%/cover}.hero:after{background:linear-gradient(90deg,#061011e6,transparent 80%),linear-gradient(transparent 65%,#080e10c9)}h1,h2,summary,strong{font:clamp(36px,4vw,72px)/1 B;text-transform:uppercase}h1{font-size:clamp(98px,10.8vw,195px);line-height:.8;letter-spacing:-.025em;margin:24px 0}h1 span{color:var(--o)}p{max-width:48ch;color:#c3cbca;margin:18px 0}.hero p{max-width:415px;color:#eee}.cta{display:inline-block;color:#101515;background:var(--o);padding:17px 22px;margin-top:10px}.cta:hover{background:#fff}.controls{position:absolute;bottom:23px;left:7vw;right:7vw;justify-content:flex-end;gap:8px}.controls small{color:white;margin-right:12px}button{color:white;border:1px solid #ffffff80;background:#0004;width:44px;height:42px;cursor:pointer;font-size:21px}button:hover{background:#ffffff32}
+@font-face{font-family:B;src:url(BarlowCondensed_700Bold.ttf)}*{box-sizing:border-box}html{background:#0e1313;color:#f5f2e8;scroll-behavior:smooth;--o:#ff833e;--line:#ffffff32}body,h1,h2,p{margin:0}body{font:17px/1.55 Arial,sans-serif}a{color:inherit;text-decoration:none}header,footer,nav,.brand,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:2vw}header,footer{padding:20px 6vw}.brand{font:22px B;gap:10px;text-transform:uppercase}.brand svg{width:51px}nav a,small,.cta,footer,button{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1.3px}nav a:hover,summary:hover,small,footer a:hover{color:var(--o)}.hero{position:relative;isolation:isolate;min-height:clamp(585px,78vh,870px);display:flex;align-items:center;padding:65px 7vw 100px;background:#101819}.hero:after{content:"";position:absolute;inset:0;z-index:-1}.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-3;pointer-events:none}.hero .slide:not(:first-child){opacity:0}.hero .forest{object-position:center 47%}.hero .flash{object-position:77% 45%}.hero:after{background:linear-gradient(90deg,#061011e6,transparent 80%),linear-gradient(transparent 65%,#080e10c9)}h1,h2,summary,strong{font:clamp(36px,4vw,72px)/1 B;text-transform:uppercase}h1{font-size:clamp(98px,10.8vw,195px);line-height:.8;letter-spacing:-.025em;margin:24px 0}h1 span{color:var(--o)}p{max-width:48ch;color:#c3cbca;margin:18px 0}.hero p{max-width:415px;color:#eee}.cta{display:inline-block;color:#101515;background:var(--o);padding:17px 22px;margin-top:10px}.cta:hover{background:#fff}.controls{position:absolute;bottom:23px;left:7vw;right:7vw;justify-content:flex-end;gap:8px}.controls small{color:white;margin-right:12px}button{color:white;border:1px solid #ffffff80;background:#0004;width:44px;height:42px;cursor:pointer;font-size:21px}button:hover{background:#ffffff32}
 section:not(.hero){padding:65px 7vw;border-top:1px solid var(--line)}h2{margin:12px 0 32px}summary{cursor:pointer;font-size:clamp(24px,3vw,44px);display:flex;align-items:center;gap:4vw;padding:24px 0}summary:after{content:'+';margin-left:auto;color:var(--o)}details[open] summary:after{content:'−'}details{border-top:1px solid var(--line)}details p{max-width:68ch;margin:0 0 28px}#roadmap{background:#192020}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.grid div{border-top:2px solid var(--o);padding-top:20px}strong{font-size:29px}#studio{background:#090909 url(StudioPixel.png) right center/contain no-repeat;min-height:410px;text-shadow:0 1px 5px black}footer{color:#bdc5c2}summary::-webkit-details-marker{display:none}
-@media(max-width:720px){header{flex-direction:column;gap:18px;padding:14px 3vw}nav{gap:5vw}nav a,small{font-size:10px}.hero{min-height:620px;align-items:end;padding-bottom:90px}.hero:before{background-position:68% center}.hero:after{background:linear-gradient(transparent,#070c0dda 64%,#070c0d)}.grid{grid-template-columns:1fr}.controls{justify-content:start}section:not(.hero){padding:42px 7vw}.hero p{font-size:16px}footer{font-size:10px}h1{font-size:24vw}}
+@media(max-width:720px){header{flex-direction:column;gap:18px;padding:14px 3vw}nav{gap:5vw}nav a,small{font-size:10px}.hero{min-height:620px;align-items:end;padding-bottom:90px}.hero .slide{object-position:68% center}.hero:after{background:linear-gradient(transparent,#070c0dda 64%,#070c0d)}.grid{grid-template-columns:1fr}.controls{justify-content:start}section:not(.hero){padding:42px 7vw}.hero p{font-size:16px}footer{font-size:10px}h1{font-size:24vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 18px}
@@ -49,10 +49,12 @@ html:has(#viewer[open]){overflow:hidden}
 @media(max-width:720px){.vision-grid{grid-template-columns:1fr;gap:15px}}
 #studio p{color:white} </head><body>
 @media(max-width:720px){section#studio{background-size:100% auto;background-position:top center;background-repeat:no-repeat;padding-top:65vw}}#studio{background-color:#080b0d}section#studio{position:relative;isolation:isolate}section#studio:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080b0d 28%,transparent 65%)}
-@media(min-width:721px){section#studio{min-height:45vw;display:flex;flex-direction:column;justify-content:center}#studio p{max-width:37vw;margin:8px 0}}@media(max-width:720px){section#studio:before{display:none}}</style>
+@media(min-width:721px){section#studio{min-height:45vw;display:flex;flex-direction:column;justify-content:center}#studio p{max-width:37vw;margin:8px 0}}@media(max-width:720px){section#studio:before{display:none}}
+@media(max-width:480px){.controls{gap:5px}.controls small{margin-right:auto;letter-spacing:0}.controls button{flex:none;width:38px}}
+</style>
 <header id="top"><a class=brand href="#top"><svg viewBox="0 0 60 42" aria-hidden=true><path fill="#ff833e" d="M0 38 23 2l8 13-5 8-3-6L10 38zm16 0 21-33 23 33H46L36 22l-5 8h7l5 8z"/></svg>Black Terrain Studio</a><nav><a href="#vision">Vision</a><a href="#gallery">Gallery</a><a href="#logs">Devlogs</a><a href="#roadmap">Roadmap</a><a href="#studio">Studio</a></nav></header>
-<main><section id=game class=hero><div><small>PC &nbsp; / &nbsp; Tactical strategy &nbsp; / &nbsp; Pre-alpha</small><h1>SQUAD<br><span>ACTUAL</span></h1><a class=cta href="#devlog-3">Read devlog 003 &nbsp; ↗</a></div>
-<div class=controls><small id=caption aria-live=polite>01 / 02 &nbsp; Patrol · Key art</small><button aria-label="Previous artwork">←</button><button aria-label="Next artwork">→</button></div></section>
+<main><section id=game class=hero><img alt="" class="slide" src="patrol-pixel.webp" fetchpriority="high"><img alt="" class="slide forest" src="IMG_1063_pixelated.webp"><img alt="" class="slide" src="night.webp"><img alt="" class="slide flash" src="IMG_1061_pixelated.webp"><div><small>PC &nbsp; / &nbsp; Tactical strategy &nbsp; / &nbsp; Pre-alpha</small><h1>SQUAD<br><span>ACTUAL</span></h1><a class=cta href="#devlog-3">Read devlog 003 &nbsp; ↗</a></div>
+<div class=controls><small id=caption aria-live=off>01 / 04 &nbsp; Patrol · Key art</small><button aria-label="Previous artwork">←</button><button id="playback" aria-label="Pause slideshow">Ⅱ</button><button aria-label="Next artwork">→</button></div></section>
 <section id="vision" aria-labelledby="vision-title">
 <small>Squad Actual / Pre-alpha</small>
 <h2 id="vision-title">Game Vision</h2>
@@ -190,8 +192,53 @@ html:has(#viewer[open]){overflow:hidden}
 <section id=studio><small>Independent game development</small><h2>Black Terrain Studio</h2><p>Black Terrain Studio is an independent game development studio inspired by real-world military experience and a passion for tactical strategy games.</p><p>Our mission is to create authentic infantry-focused experiences that emphasize leadership, teamwork, resource management, and the consequences of every decision.</p><p>Squad Actual is our first title, currently in development.</p><div id=community></div></section></main>
 <footer>© Black Terrain Studio <a href="#top">Back to top ↑</a></footer>
 <script src="community.js"></script><script>
-const art=[['patrol-pixel','Patrol'],['night','Night formation']];let index=0;
-document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>{index=(index+1)%art.length;document.querySelector('#game').style.setProperty('--art','url('+art[index][0]+'.webp)');document.querySelector('#caption').textContent='0'+(index+1)+' / 02  '+art[index][1]+' · Key art'});
+(()=>{
+ const hero=document.querySelector('#game'), caption=document.querySelector('#caption');
+ const [prev,play,next]=document.querySelectorAll('.controls button');
+ const slides=Array.from(hero.querySelectorAll('img.slide'));
+ const names=['Patrol','Woodland','Night formation','Night fire'];
+ let current=0, paused=false, timer, frame;
+ function schedule(){
+   clearTimeout(timer);
+   if(!paused && !document.hidden) timer=setTimeout(()=>change(1),6000);
+ }
+ function change(step){
+   const last=current;
+   let i=last;
+   do {
+     i=(i+step+slides.length)%slides.length;
+   } while(i!==last && (!slides[i].complete || !slides[i].naturalWidth));
+   schedule();
+   if(i===last)return;
+   cancelAnimationFrame(frame);
+   current=i;
+   slides.forEach((photo,n)=>{
+     photo.style.zIndex=n===i?'-2':'-3';
+     photo.style.opacity=n===last?'1':'0';
+   });
+   let begin;
+   function blend(now){
+     if(begin===undefined)begin=now;
+     const t=Math.min(1,(now-begin)/2400);
+     slides[i].style.opacity=String(t);
+     if(t>=0.5)caption.textContent='0'+(i+1)+' / 04  '+names[i]+' · Key art';
+     if(t<1)frame=requestAnimationFrame(blend);
+     else slides[last].style.opacity='0';
+   }
+   frame=requestAnimationFrame(blend);
+ }
+ prev.onclick=()=>change(-1);
+ next.onclick=()=>change(1);
+ play.onclick=()=>{
+   paused=!paused;
+   play.textContent=paused?'▶':'Ⅱ';
+   play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
+   caption.setAttribute('aria-live',paused?'polite':'off');
+   schedule();
+ };
+ document.addEventListener('visibilitychange',schedule);
+ schedule();
+})();
 function openLog(hash){
  const id=hash==='#latest'?'#devlog-3':hash;
  if(!/^#devlog-[123]$/.test(id))return;

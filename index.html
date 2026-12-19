@@ -4,20 +4,202 @@
 section:not(.hero){padding:65px 7vw;border-top:1px solid var(--line)}h2{margin:12px 0 32px}summary{cursor:pointer;font-size:clamp(24px,3vw,44px);display:flex;align-items:center;gap:4vw;padding:24px 0}summary:after{content:'+';margin-left:auto;color:var(--o)}details[open] summary:after{content:'−'}details{border-top:1px solid var(--line)}details p{max-width:68ch;margin:0 0 28px}#roadmap{background:#192020}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.grid div{border-top:2px solid var(--o);padding-top:20px}strong{font-size:29px}#studio{background:linear-gradient(90deg,#060907fa,#08090766),url(night.webp) center 80%/cover;min-height:410px}footer{color:#bdc5c2}summary::-webkit-details-marker{display:none}
 @media(max-width:720px){header{flex-direction:column;gap:18px;padding:14px 3vw}nav{gap:5vw}nav a,small{font-size:10px}.hero{min-height:620px;align-items:end;padding-bottom:90px}.hero:before{background-position:68% center}.hero:after{background:linear-gradient(transparent,#070c0dda 64%,#070c0d)}.grid{grid-template-columns:1fr}.controls{justify-content:start}section:not(.hero){padding:42px 7vw}.hero p{font-size:16px}footer{font-size:10px}h1{font-size:24vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 18px}
+.shots a{min-width:0;display:block}
+.shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:filter .2s}
+.shots a:hover img,.shots a:focus-visible img{outline:2px solid var(--o);filter:brightness(1.12)}
+.shots span{display:flex;align-items:center;gap:12px;font:24px B;text-transform:uppercase;margin-top:10px}
+.shots span:after{content:"↗";margin-left:auto;color:var(--o);font:18px Arial}
+#viewer{width:min(96vw,1600px);max-width:96vw;color:inherit;background:#101616;padding:0;border:1px solid var(--line)}
+#viewer::backdrop{background:#020606ed}
+#viewer img{display:block;object-fit:contain;width:100%;max-height:calc(100dvh - 160px);touch-action:pan-y pinch-zoom;background:#050909}
+#viewer .row{padding:10px;gap:8px}
+#viewer button{flex:none}
+#viewer button:hover{color:var(--o)}
+#viewer b{font:clamp(19px,3vw,28px) B;text-transform:uppercase}
+#viewer small{margin-right:auto}
+html:has(#viewer[open]){overflow:hidden}
+@media(max-width:950px){.shots{grid-template-columns:repeat(2,1fr)}nav{gap:2vw}nav a{letter-spacing:.5px}}
+@media(max-width:720px){nav{gap:3vw}.shots{grid-template-columns:1fr;gap:24px}.shots span{font-size:22px}#viewer small{display:none}#viewer b{margin-right:auto}}
+
+#logs summary{display:grid;grid-template-columns:1fr auto 24px;gap:2vw;font-size:clamp(24px,2.6vw,40px)}
+#logs summary small{display:block;margin-bottom:9px}
+#logs summary time{color:#bac5bf;font:13px monospace;letter-spacing:.6px}
+#logs summary:after{color:var(--o)}
+#logs article{max-width:70ch;line-height:1.65;margin:0 auto;padding:18px 0 40px;color:#d5dcda}
+#logs article p{margin:18px 0;color:inherit}
+#logs h3{font:30px B;text-transform:uppercase;margin:32px 0 8px;color:#fff}
+#logs h4{margin:20px 0 6px;color:#fff}
+#logs ul{margin:8px 0 20px;padding-left:22px}
+#logs li::marker{color:var(--o)}
+#logs article .row{border-top:1px solid var(--line);padding-top:18px;color:var(--o);font:bold 13px monospace;text-transform:uppercase}
+#logs article a:hover{text-decoration:underline}
+@media(max-width:720px){#logs summary{grid-template-columns:1fr 24px}#logs time{grid-column:1}#logs summary:after{grid-column:2;grid-row:1/3}}
+
+#vision>p{max-width:76ch}
+#vision .plan{font-size:15px;color:#b0bcb9}
+.vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 5vw;margin:36px 0}
+.vision-grid>div,.philosophy{border-top:1px solid var(--line);padding-top:22px}
+#vision h3{font:29px/1.1 B;text-transform:uppercase;margin:0}
+#vision div p{margin:12px 0;max-width:60ch}
+#vision ul{padding-left:20px;color:#c3cbca}
+#vision li::marker,.philosophy strong{color:var(--o)}
+.philosophy strong{display:block;margin-top:22px}
+@media(max-width:720px){.vision-grid{grid-template-columns:1fr;gap:15px}}
 </style></head><body>
-<header id="top"><a class=brand href="#top"><svg viewBox="0 0 60 42" aria-hidden=true><path fill="#ff833e" d="M0 38 23 2l8 13-5 8-3-6L10 38zm16 0 21-33 23 33H46L36 22l-5 8h7l5 8z"/></svg>Black Terrain Studio</a><nav><a href="#game">Game</a><a href="#logs">Devlogs</a><a href="#roadmap">Roadmap</a><a href="#studio">Studio</a></nav></header>
-<main><section id=game class=hero><div><small>PC &nbsp; / &nbsp; Tactical strategy &nbsp; / &nbsp; Pre-alpha</small><h1>SQUAD<br><span>ACTUAL</span></h1><p>Eleven soldiers. Two fireteams. You decide who moves first, who holds, and when to bring everyone home.</p><a class=cta href="#latest">Read devlog 003 &nbsp; ↗</a></div>
-<div class=controls><small id=caption aria-live=polite>01 / 03 &nbsp; Patrol · Key art</small><button aria-label="Previous artwork">←</button><button aria-label="Next artwork">→</button></div></section>
-<section id=logs><small>Black Terrain Studio / Field notes</small><h2>Development logs</h2>
-<details id=latest open><summary><small>003</small>First contact</summary><p>I sent four soldiers out against one enemy and lost half of Alpha Team. Turns out I’d given the enemy five times the damage per hit, and Alpha had to come to a complete stop to shoot.</p><p>Now both sides deal the same damage. Soldiers can fire on the move, but their chance to hit drops from 90% standing still to 65% walking and 35% running. Sprinting means holding fire. All four made it through the next test.</p><p>The colorful capsules are gone, too. All eleven soldiers now have models, names, health and stamina. Their first map is a 500-meter-square valley inspired by Afghanistan, with dirt roads and a compound whose roof disappears when your soldiers enter.</p></details>
-<details><summary><small>002</small>Planning the move</summary><p>Hit Space to pause, queue a route for Alpha, and send Bravo another way. Visible paths and formation previews let you check both teams’ orders before you restart the clock. I also added the main menu and improved how soldiers navigate around obstacles.</p></details>
-<details><summary><small>001</small>Eleven colorful capsules</summary><p>The first prototype started with eleven placeholders on an empty map. I built the camera, unit selection and movement controls so I could order one soldier across the map or move the whole squad in formation.</p></details></section>
-<section id=roadmap><small>Project status / Pre-alpha</small><h2>Roadmap</h2><div class=grid><div><strong>In the prototype</strong><p>Squad orders, tactical pause, stamina, an enterable compound and open-field combat.</p></div><div><strong>Up next</strong><p>Muzzle flashes and tracers so you can see who’s shooting and where the rounds are going.</p></div><div><strong>Planned</strong><p>Cover, line of sight, weapon audio and more movement and combat animations.</p></div></div></section>
+<header id="top"><a class=brand href="#top"><svg viewBox="0 0 60 42" aria-hidden=true><path fill="#ff833e" d="M0 38 23 2l8 13-5 8-3-6L10 38zm16 0 21-33 23 33H46L36 22l-5 8h7l5 8z"/></svg>Black Terrain Studio</a><nav><a href="#vision">Vision</a><a href="#gallery">Gallery</a><a href="#logs">Devlogs</a><a href="#roadmap">Roadmap</a><a href="#studio">Studio</a></nav></header>
+<main><section id=game class=hero><div><small>PC &nbsp; / &nbsp; Tactical strategy &nbsp; / &nbsp; Pre-alpha</small><h1>SQUAD<br><span>ACTUAL</span></h1><a class=cta href="#devlog-3">Read devlog 003 &nbsp; ↗</a></div>
+<div class=controls><small id=caption aria-live=polite>01 / 02 &nbsp; Patrol · Key art</small><button aria-label="Previous artwork">←</button><button aria-label="Next artwork">→</button></div></section>
+<section id="vision" aria-labelledby="vision-title">
+<small>Squad Actual / Pre-alpha</small>
+<h2 id="vision-title">Game Vision</h2>
+<p>Squad Actual is a modern infantry-focused tactical real-time strategy game that puts you in command of an infantry squad.</p>
+<p>Inspired by real-world military experience, the game emphasizes leadership, tactical planning, resource management, and the consequences of your decisions.</p>
+<p class="plan">This vision includes features planned for future builds.</p>
+<div class="vision-grid">
+<div><h3>Command Your Squad</h3>
+<p>Lead an 11-man squad consisting of a squad leader, radio telephone operator, medic, and two four-man fireteams. Customize your squad with specialized attachments, expanding your element to 20 personnel.</p></div>
+<div><h3>Every Soldier Matters</h3>
+<p>Each soldier has an identity, experience, equipment, and a permanent place within your squad's history. Soldiers can earn promotions, develop specialized skills, and become experienced veterans throughout a persistent campaign.</p>
+<p>When a soldier dies, they're gone permanently. Their service and sacrifice will be remembered through a memorial system.</p></div>
+<div><h3>Equipment and Resource Management</h3>
+<p>Customize individual weapons, uniforms, ammunition, and equipment. Every item carries weight and affects mobility and endurance. Recover equipment from fallen soldiers and manage limited resources throughout operations.</p></div>
+<div><h3>Tactical Freedom</h3>
+<p>Plan movements, establish objective rally points, conduct reconnaissance, and maneuver through complex urban environments. Utilize tactical pause to coordinate multiple elements and execute synchronized actions.</p></div>
+<div><h3>Specialized Attachments</h3>
+<p>Expand your capabilities with optional support elements.</p>
+<ul><li>Weapons Team</li><li>Sniper Team</li><li>Reconnaissance Drone Team</li><li>One-Way Drone Team</li><li>Military Working Dog Team</li></ul></div>
+<div><h3>Cooperative Multiplayer</h3>
+<p>Team up with a friend and command two independently customized squads, bringing up to 40 friendly personnel into a single operation.</p></div>
+</div>
+<div class="philosophy"><h3>The Philosophy</h3>
+<p>No tanks. No artillery. No air support.</p>
+<p>Just infantry, leadership, and the responsibility of command.</p>
+<strong>Every soldier has a name. Every decision has a consequence.</strong></div>
+</section>
+<section id="gallery"><small>Pre-alpha / v0.1.0</small><h2>Gameplay gallery</h2><div class="shots"><a href="squad2.webp" data-title="At the compound" aria-label="Enlarge At the compound"><img loading="lazy" src="squad2.webp" alt="Blue and green team markers flank the entrance to a walled compound."><span><small>01</small>At the compound</span></a>
+<a href="squad.webp" data-title="Squad formation" aria-label="Enlarge Squad formation"><img loading="lazy" src="squad.webp" alt="Eleven soldiers spread out beside a dirt road with team and role markers."><span><small>02</small>Squad formation</span></a>
+<a href="waypointsystem.webp" data-title="Waypoint planning" aria-label="Enlarge Waypoint planning"><img loading="lazy" src="waypointsystem.webp" alt="Alpha Team’s queued routes and diamond formation seen from above."><span><small>03</small>Waypoint planning</span></a>
+<a href="teaminbuilding.webp" data-title="Inside the house" aria-label="Enlarge Inside the house"><img loading="lazy" src="teaminbuilding.webp" alt="The hidden roof reveals three members of the command element inside."><span><small>04</small>Inside the house</span></a>
+<a href="enemyicon.webp" data-title="Enemy marker" aria-label="Enlarge Enemy marker"><img loading="lazy" src="enemyicon.webp" alt="A red diamond marks a rifleman near the road."><span><small>05</small>Enemy marker</span></a>
+<a href="Menu.webp" data-title="Main menu" aria-label="Enlarge Main menu"><img loading="lazy" src="Menu.webp" alt="Squad Actual version 0.1.0 title screen and game options."><span><small>06</small>Main menu</span></a>
+</div></section>
+<dialog id="viewer" aria-labelledby="shotName">
+<img alt="">
+<div class="row"><b id="shotName" aria-live="polite"></b><small></small>
+<button aria-label="Previous screenshot">←</button><button aria-label="Next screenshot">→</button><button aria-label="Close gallery" autofocus>×</button></div></dialog>
+<script>
+(()=>{
+ const cards=[...document.querySelectorAll('.shots a')], box=document.querySelector('#viewer'), photo=box.querySelector('img');
+ const [prev,next,close]=box.querySelectorAll('button');
+ let at=0, start=null;
+ function show(n){
+   at=(n+cards.length)%cards.length;
+   const card=cards[at];
+   photo.src=card.href;
+   photo.alt=card.querySelector('img').alt;
+   box.querySelector('b').textContent=card.dataset.title;
+   box.querySelector('small').textContent='0'+(at+1)+' / 06';
+ }
+ cards.forEach((card,n)=>card.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||!box.showModal)return;
+   e.preventDefault();show(n);box.showModal();
+ });
+ prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);close.onclick=()=>box.close();
+ box.onclick=e=>{if(e.target===box)box.close()};
+ box.onkeydown=e=>{if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click()};
+ photo.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+ photo.ontouchend=e=>{
+   if(!start)return;
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+   start=null;
+   if(Math.abs(dx)>Math.max(42,Math.abs(dy)))show(at+(dx<0?1:-1));
+ };
+ photo.ontouchcancel=()=>start=null;
+})();
+</script><section id=logs><small>Black Terrain Studio / Field notes</small><h2>Development logs</h2>
+<details id="devlog-3" name="devlogs"><summary><span><small>Squad Actual | Devlog #3</small>From Placeholders to First Contact</span><time datetime="2026-12-19">December 19, 2026</time></summary>
+<article><small>Day Three of Development · Pre-Alpha v0.1.0 | Black Terrain Studio</small><p>We've made some significant progress since the last development update. Squad Actual is finally starting to look and feel like a tactical strategy game.</p>
+<h3>Environment</h3>
+<ul><li>Created our first 500×500-meter Afghanistan-inspired map.</li><li>Added mountains, dirt roads, and terrain textures.</li><li>Built our first accessible compound.</li><li>Implemented automatic and manual roof visibility.</li></ul>
+<h3>Soldiers &amp; Squad Management</h3>
+<ul><li>Replaced placeholder capsules with actual soldier models.</li><li>Added idle and running animations.</li><li>Implemented individual soldier names, ranks, and roles.</li><li>Added individual health and stamina systems.</li><li>Created a transparent squad information HUD.</li><li>Added toggleable unit identification markers.</li></ul>
+<h3>Movement System</h3>
+<ul><li>Walking</li><li>Running</li><li>Sprinting</li><li>Crouching</li><li>Prone movement</li><li>Stamina depletion and recovery</li><li>Automatic movement restrictions when exhausted</li></ul>
+<p>Additional movement animations are still in development.</p>
+<h3>Combat &amp; Enemy AI</h3>
+<h4>We've officially had our first firefight!</h4>
+<ul><li>Enemy detection and automatic engagement.</li><li>Independent friendly return fire.</li><li>Individual damage calculations.</li><li>Dynamic health indicators.</li><li>Movement-based weapon accuracy.</li></ul>
+<h4>Current accuracy settings</h4>
+<ul><li>Stationary — 90%</li><li>Walking — 65%</li><li>Running — 35%</li><li>Sprinting — 0%</li></ul>
+<p>Our first successful combat test involved Alpha Team engaging a single enemy in an open field, resulting in all four friendly soldiers surviving.</p>
+<h3>Upcoming Development</h3>
+<ul><li>Muzzle flashes</li><li>Bullet tracers</li><li>Weapon sound effects</li><li>Shooting and death animations</li><li>Improved enemy behavior</li><li>Line-of-sight and cover mechanics</li></ul>
+<p>Considering we started with a bunch of colorful Tic Tacs running around an empty map, I'm pretty damn happy with how things are coming along.</p>
+<p>Still a long road ahead, but we're making progress every day.</p>
+<p>Thank you for following the development of Squad Actual!</p>
+<p>— Black Terrain Studio<br>Squad Actual — Pre-Alpha v0.1.0</p><div class="row"><a href="#devlog-3">Permalink ↗</a><a href="#logs">All devlogs ↑</a></div></article></details><details id="devlog-2" name="devlogs"><summary><span><small>Squad Actual | Devlog #2</small>Day Two of Development</span><time datetime="2026-12-18">December 18, 2026</time></summary>
+<article><small>Day Two of Development · Pre-Alpha v0.1.0 | Black Terrain Studio</small><p>Made quite a bit of progress today! Most of today's development focused on improving squad movement, tactical planning, and building the game's user interface.</p>
+<h3>New Features &amp; Improvements</h3>
+<h4>Pathfinding &amp; Movement</h4>
+<ul><li>Improved individual soldier pathfinding.</li><li>Improved navigation around buildings and obstacles.</li><li>Multiple waypoint placement and sequential movement orders.</li><li>Visual movement paths and waypoint indicators.</li><li>Independent movement planning for individual soldiers, fire teams, and the command element.</li></ul>
+<h4>Tactical Pause System (Spacebar)</h4>
+<ul><li>Pause the simulation while maintaining control of your squad.</li><li>Plan movement routes and establish multiple waypoints while paused.</li><li>Issue independent orders to multiple elements.</li><li>Resume gameplay and execute coordinated movements simultaneously.</li></ul>
+<h4>Main Menu</h4>
+<ul><li>Custom background and game title.</li><li>Interactive buttons with animated hover effects.</li><li>Functional Single Player and Quit buttons.</li><li>Co-op and Settings placeholders.</li><li>Studio branding and game version display.</li></ul>
+<h4>Pause Menu (Esc)</h4>
+<ul><li>Pause and resume gameplay.</li><li>Return to the main menu.</li><li>Quit the game.</li><li>Semi-transparent background overlay.</li></ul>
+<h4>Development</h4>
+<ul><li>Established a private GitHub repository for version control and collaboration.</li><li>Successfully exported a standalone Windows build for playtesting.</li></ul>
+<h3>Upcoming Development</h3>
+<ul><li>Dynamic formation selection (Wedge, File, Line, Diamond, etc.)</li><li>Settings menu and audio integration.</li><li>Individual soldier information and health systems.</li><li>Enemy AI and combat mechanics.</li><li>Suppression and morale systems.</li><li>Casualty management and medical mechanics.</li><li>Reconnaissance and fog of war.</li></ul>
+<h3>Long-Term Vision</h3>
+<p>The goal remains to develop a modern infantry-focused tactical RTS that emphasizes leadership, planning, resource management, and the importance of every individual soldier.</p>
+<p>Eventually, players will be able to customize their squads, manage equipment and ammunition, recover gear from fallen soldiers, establish ORPs, conduct reconnaissance, and utilize specialized support elements.</p>
+<p>Cooperative multiplayer is also planned, allowing two players to command their own infantry squads and conduct larger operations together.</p>
+<p>Everything is still in early development, and the current soldier models and buildings are temporary placeholders while I focus on the core gameplay mechanics.</p>
+<p>I'm pretty happy with how everything is coming together so far. If you guys have any feedback, suggestions, or ideas, feel free to throw them out there. Any input would definitely help!</p>
+<p>— Black Terrain Studio<br>Squad Actual — Pre-Alpha v0.1.0</p><div class="row"><a href="#devlog-2">Permalink ↗</a><a href="#logs">All devlogs ↑</a></div></article></details><details id="devlog-1" name="devlogs"><summary><span><small>Squad Actual | Devlog #1</small>Day One of Development</span><time datetime="2026-12-16">December 16, 2026</time></summary>
+<article><small>Day One of Development · Pre-Alpha v0.1.0 | Black Terrain Studio</small><p>Tonight I officially started developing my own modern infantry-focused tactical RTS game using Unity 6 and C#.</p>
+<h3>My Vision</h3>
+<p>Essentially, I want to create a combination of Door Kickers 2 and Defilade, Company of Heroes with some RPG elements and inventory management similar to Escape from Tarkov.</p>
+<p>The game will focus primarily on modern infantry combat, especially in urban environments. No tanks, artillery, mortars, or air support. I want to keep things relatively simple while still having enough depth to make every decision matter.</p>
+<h3>Squad Organization</h3>
+<p>Each player will start with an 11-man infantry squad.</p>
+<ul><li>Squad Leader</li><li>RTO</li><li>Medic</li><li>Alpha Team (4)</li><li>Bravo Team (4)</li></ul>
+<p>Additional optional attachments will include</p>
+<ul><li>Weapons Team (Gunner, AG, AB)</li><li>Sniper Team (Sniper and Spotter)</li><li>Recon Drone Team</li><li>One-Way Drone Team</li></ul>
+<p>Up to 20 personnel per player.</p>
+<h3>Planned Features</h3>
+<ul><li>Individual soldier and squad-level controls</li><li>Multiple selectable formations</li><li>Tactical pause and movement planning</li><li>Individual weapons, clothing, and equipment customization</li><li>Dynamic equipment appearance based on assigned roles</li><li>Looting weapons, ammunition, and equipment from fallen teammates and enemies</li><li>Individual inventory and weight management</li><li>Medical system and casualty recovery</li><li>Morale, fatigue, and leadership systems</li><li>Specialized abilities for individual roles</li><li>Drone integration</li><li>Enterable buildings and destructible environments</li><li>Persistent campaigns, promotions, and experience</li><li>Permanent death and memorial records</li><li>Custom mission editor</li></ul>
+<h3>Cooperative Multiplayer</h3>
+<p>One of my biggest goals is two-player co-op, where you and a friend each command your own independently customized squad and work together on larger operations with up to 40 friendly personnel.</p>
+<p>I want players to actually get attached to their soldiers throughout a campaign, so losing someone who's survived multiple missions actually means something.</p>
+<h3>Tonight's Development Progress</h3>
+<ul><li>Adjustable 3D RTS camera</li><li>Overhead tactical camera</li><li>Individual soldier selection</li><li>Click-and-drag multiple-unit selection</li><li>Independent team and squad controls</li><li>Keyboard shortcuts</li><li>AI navigation and obstacle avoidance</li><li>Functional 11-man squad</li><li>Automatic formation rotation</li><li>Formation preservation at destinations</li><li>Adjustable formation spacing</li></ul>
+<h3>What's Next</h3>
+<ul><li>Movement destination indicators</li><li>Interactive formation previews</li><li>Queued movement commands</li><li>Tactical pause</li><li>Squad management UI</li><li>Health and stamina system</li><li>Character models and animations</li></ul>
+<p>Everything is still in the very early prototype stage. I'm using capsules and cubes as placeholders until I get the core mechanics working.</p>
+<p>Honestly, for my first night developing this, I'm pretty damn happy with how much I've gotten working already.</p>
+<p>I'll continue posting updates as development progresses. Any ideas or feedback are welcome!</p>
+<p>— Black Terrain Studio<br>Squad Actual — Pre-Alpha v0.1.0</p><div class="row"><a href="#devlog-1">Permalink ↗</a><a href="#logs">All devlogs ↑</a></div></article></details></section>
+<section id=roadmap><h2 style="margin:0 0 12px">Roadmap</h2><small>Coming soon</small></section>
 <section id=studio><small>Independent game development</small><h2>Black Terrain Studio</h2><p>I'm a U.S. Army infantryman building Squad Actual as a solo developer. I want players to feel responsible for every soldier they send down the road.</p><p>That’s why the squad roster shows names alongside health and stamina. When you give an order, you know who’s carrying it out.</p><div id=community></div></section></main>
 <footer>© Black Terrain Studio <a href="#top">Back to top ↑</a></footer>
 <script src="community.js"></script><script>
-const art=[['patrol','Patrol'],['valley','Valley'],['night','Night formation']];let index=0;
-document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{index=(index+(i?1:2))%3;document.querySelector('#game').style.setProperty('--art','url('+art[index][0]+'.webp)');document.querySelector('#caption').textContent='0'+(index+1)+' / 03  '+art[index][1]+' · Key art'});
-document.querySelector('.cta').onclick=()=>document.querySelector('#latest').open=true;
+const art=[['patrol','Patrol'],['night','Night formation']];let index=0;
+document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>{index=(index+1)%art.length;document.querySelector('#game').style.setProperty('--art','url('+art[index][0]+'.webp)');document.querySelector('#caption').textContent='0'+(index+1)+' / 02  '+art[index][1]+' · Key art'});
+function openLog(hash){
+ const id=hash==='#latest'?'#devlog-3':hash;
+ if(!/^#devlog-[123]$/.test(id))return;
+ const log=document.getElementById(id.slice(1));
+ log.open=true;
+ log.scrollIntoView({block:'start'});
+}
+document.querySelector('.cta').onclick=e=>openLog(e.currentTarget.hash);
+window.addEventListener('hashchange',()=>openLog(location.hash));
+openLog(location.hash);
+document.querySelectorAll("#logs details").forEach(log=>log.addEventListener("toggle",()=>{if(log.open && log.getBoundingClientRect().top<0)log.scrollIntoView({block:"start"})}));
 if(/^https:\/\/(discord\.gg\/|discord\.com\/invite\/)[\w-]+/.test(discordInvite)){const a=document.createElement('a');a.href=discordInvite;a.className='cta';a.textContent='Join the Discord ↗';document.querySelector('#community').append(a)}
 </script></body></html>

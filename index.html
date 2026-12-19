@@ -51,6 +51,13 @@ html:has(#viewer[open]){overflow:hidden}
 @media(max-width:720px){section#studio{background-size:100% auto;background-position:top center;background-repeat:no-repeat;padding-top:65vw}}#studio{background-color:#080b0d}section#studio{position:relative;isolation:isolate}section#studio:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080b0d 28%,transparent 65%)}
 @media(min-width:721px){section#studio{min-height:45vw;display:flex;flex-direction:column;justify-content:center}#studio p{max-width:37vw;margin:8px 0}}@media(max-width:720px){section#studio:before{display:none}}
 @media(max-width:480px){.controls{gap:5px}.controls small{margin-right:auto;letter-spacing:0}.controls button{flex:none;width:38px}}
+#gallery .shots a[hidden],#gallery .pager[hidden]{display:none}
+#gallery{scroll-margin-top:74px}
+.pager{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:32px}
+.pager span{color:#eee;font:700 12px monospace;letter-spacing:1.4px;text-transform:uppercase}
+.pager button{display:grid;place-items:center;width:46px;height:44px;padding:0;background:transparent;color:var(--o);border:1px solid #ffffff45;cursor:pointer}
+.pager button:hover:not(:disabled),.pager button:focus-visible{background:var(--o);color:#101415;border-color:var(--o)}
+.pager button:disabled{opacity:.32;cursor:default;color:#fff}
 </style>
 <header id="top"><a class=brand href="#top"><svg viewBox="0 0 60 42" aria-hidden=true><path fill="#ff833e" d="M0 38 23 2l8 13-5 8-3-6L10 38zm16 0 21-33 23 33H46L36 22l-5 8h7l5 8z"/></svg>Black Terrain Studio</a><nav><a href="#vision">Vision</a><a href="#gallery">Gallery</a><a href="#logs">Devlogs</a><a href="#roadmap">Roadmap</a><a href="#studio">Studio</a></nav></header>
 <main><section id=game class=hero><img alt="" class="slide" src="patrol-pixel.webp" fetchpriority="high"><img alt="" class="slide forest" src="IMG_1063_pixelated.webp"><img alt="" class="slide" src="night.webp"><img alt="" class="slide flash" src="IMG_1061_pixelated.webp"><div><small>PC &nbsp; / &nbsp; Tactical strategy &nbsp; / &nbsp; Pre-alpha</small><h1>SQUAD<br><span>ACTUAL</span></h1><a class=cta href="#devlog-3">Read devlog 003 &nbsp; ↗</a></div>
@@ -82,7 +89,7 @@ html:has(#viewer[open]){overflow:hidden}
 <p>Just infantry, leadership, and the responsibility of command.</p>
 <strong>Every soldier has a name. Every decision has a consequence.</strong></div>
 </section>
-<section id="gallery"><small>Pre-alpha / v0.1.0</small><h2>Gameplay gallery</h2><div class="shots"><a href="village.webp" data-title="Village crossroads" aria-label="Enlarge Village crossroads"><img loading="lazy" src="village.webp" alt="The squad approaches a village surrounded by mountains and intersecting dirt roads."><span><small>01</small>Village crossroads</span></a>
+<section id="gallery"><small>Pre-alpha / v0.1.0</small><h2>Gameplay gallery</h2><div class="shots" id="shotGrid"><a href="village.webp" data-title="Village crossroads" aria-label="Enlarge Village crossroads"><img loading="lazy" src="village.webp" alt="The squad approaches a village surrounded by mountains and intersecting dirt roads."><span><small>01</small>Village crossroads</span></a>
 <a href="wheelmousethingy.webp" data-title="Movement wheel" aria-label="Enlarge Movement wheel"><img loading="lazy" src="wheelmousethingy.webp" alt="Run highlighted on the movement wheel below the full squad and its roster."><span><small>02</small>Movement wheel</span></a>
 <a href="snappingsystem.webp" data-title="Wall snapping" aria-label="Enlarge Wall snapping"><img loading="lazy" src="snappingsystem.webp" alt="Alpha previews two standing and two prone positions along a wall."><span><small>03</small>Wall snapping</span></a>
 <a href="coversystem.webp" data-title="Corner cover" aria-label="Enlarge Corner cover"><img loading="lazy" src="coversystem.webp" alt="Standing and prone soldiers share a corner overlooking the road."><span><small>04</small>Corner cover</span></a>
@@ -93,6 +100,11 @@ html:has(#viewer[open]){overflow:hidden}
 <a href="teaminbuilding.webp" data-title="Inside the house" aria-label="Enlarge Inside the house"><img loading="lazy" src="teaminbuilding.webp" alt="The hidden roof reveals three members of the command element inside."><span><small>09</small>Inside the house</span></a>
 <a href="enemyicon.webp" data-title="Enemy marker" aria-label="Enlarge Enemy marker"><img loading="lazy" src="enemyicon.webp" alt="A red diamond marks a rifleman near the road."><span><small>10</small>Enemy marker</span></a>
 <a href="Menu.webp" data-title="Main menu" aria-label="Enlarge Main menu"><img loading="lazy" src="Menu.webp" alt="Squad Actual version 0.1.0 title screen and game options."><span><small>11</small>Main menu</span></a>
+</div>
+<div class="pager" role="group" aria-label="Gallery pages" hidden>
+<button type="button" aria-controls="shotGrid" aria-label="Previous gallery page"><svg style="transform:rotate(180deg)" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+<span aria-live="polite" aria-atomic="true"></span>
+<button type="button" aria-controls="shotGrid" aria-label="Next gallery page"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
 </div></section>
 <dialog id="viewer" aria-labelledby="shotName">
 <img alt="">
@@ -102,7 +114,34 @@ html:has(#viewer[open]){overflow:hidden}
 (()=>{
  const cards=[...document.querySelectorAll('.shots a')], box=document.querySelector('#viewer'), photo=box.querySelector('img');
  const [prev,next,close]=box.querySelectorAll('button');
+ const pager=document.querySelector('#gallery .pager');
+ const [back,forward]=pager.querySelectorAll('button');
+ const perPage=6, pages=Math.ceil(cards.length/perPage);
+ let page=0;
+ function renderPage(n,scroll=false){
+   page=Math.max(0,Math.min(n,pages-1));
+   cards.forEach((card,i)=>card.hidden=Math.floor(i/perPage)!==page);
+   pager.hidden=pages<=1;
+   back.disabled=page===0;
+   forward.disabled=page>=pages-1;
+   pager.querySelector('span').textContent='Page '+(page+1)+' / '+pages;
+   if(scroll){
+     cards[page*perPage].focus({preventScroll:true});
+     document.getElementById('gallery').scrollIntoView({block:'start',behavior:'instant'});
+   }
+ }
+ back.onclick=()=>renderPage(page-1,true);
+ forward.onclick=()=>renderPage(page+1,true);
+ renderPage(0);
  let at=0, start=null;
+ box.addEventListener('close',()=>{
+   const dest=Math.floor(at/perPage);
+   if(dest!==page){
+     renderPage(dest);
+     cards[at].focus({preventScroll:true});
+     cards[at].scrollIntoView({block:'nearest'});
+   }
+ });
  function show(n){
    at=(n+cards.length)%cards.length;
    const card=cards[at];

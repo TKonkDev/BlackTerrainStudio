@@ -82,12 +82,17 @@ html:has(#viewer[open]){overflow:hidden}
 <p>Just infantry, leadership, and the responsibility of command.</p>
 <strong>Every soldier has a name. Every decision has a consequence.</strong></div>
 </section>
-<section id="gallery"><small>Pre-alpha / v0.1.0</small><h2>Gameplay gallery</h2><div class="shots"><a href="squad2.webp" data-title="At the compound" aria-label="Enlarge At the compound"><img loading="lazy" src="squad2.webp" alt="Blue and green team markers flank the entrance to a walled compound."><span><small>01</small>At the compound</span></a>
-<a href="squad.webp" data-title="Squad formation" aria-label="Enlarge Squad formation"><img loading="lazy" src="squad.webp" alt="Eleven soldiers spread out beside a dirt road with team and role markers."><span><small>02</small>Squad formation</span></a>
-<a href="waypointsystem.webp" data-title="Waypoint planning" aria-label="Enlarge Waypoint planning"><img loading="lazy" src="waypointsystem.webp" alt="Alpha Team’s queued routes and diamond formation seen from above."><span><small>03</small>Waypoint planning</span></a>
-<a href="teaminbuilding.webp" data-title="Inside the house" aria-label="Enlarge Inside the house"><img loading="lazy" src="teaminbuilding.webp" alt="The hidden roof reveals three members of the command element inside."><span><small>04</small>Inside the house</span></a>
-<a href="enemyicon.webp" data-title="Enemy marker" aria-label="Enlarge Enemy marker"><img loading="lazy" src="enemyicon.webp" alt="A red diamond marks a rifleman near the road."><span><small>05</small>Enemy marker</span></a>
-<a href="Menu.webp" data-title="Main menu" aria-label="Enlarge Main menu"><img loading="lazy" src="Menu.webp" alt="Squad Actual version 0.1.0 title screen and game options."><span><small>06</small>Main menu</span></a>
+<section id="gallery"><small>Pre-alpha / v0.1.0</small><h2>Gameplay gallery</h2><div class="shots"><a href="village.webp" data-title="Village crossroads" aria-label="Enlarge Village crossroads"><img loading="lazy" src="village.webp" alt="The squad approaches a village surrounded by mountains and intersecting dirt roads."><span><small>01</small>Village crossroads</span></a>
+<a href="wheelmousethingy.webp" data-title="Movement wheel" aria-label="Enlarge Movement wheel"><img loading="lazy" src="wheelmousethingy.webp" alt="Run highlighted on the movement wheel below the full squad and its roster."><span><small>02</small>Movement wheel</span></a>
+<a href="snappingsystem.webp" data-title="Wall snapping" aria-label="Enlarge Wall snapping"><img loading="lazy" src="snappingsystem.webp" alt="Alpha previews two standing and two prone positions along a wall."><span><small>03</small>Wall snapping</span></a>
+<a href="coversystem.webp" data-title="Corner cover" aria-label="Enlarge Corner cover"><img loading="lazy" src="coversystem.webp" alt="Standing and prone soldiers share a corner overlooking the road."><span><small>04</small>Corner cover</span></a>
+<a href="pausemenu.webp" data-title="Pause menu" aria-label="Enlarge Pause menu"><img loading="lazy" src="pausemenu.webp" alt="The pause menu overlays the village with Resume selected."><span><small>05</small>Pause menu</span></a>
+<a href="squad2.webp" data-title="At the compound" aria-label="Enlarge At the compound"><img loading="lazy" src="squad2.webp" alt="Blue and green team markers flank the entrance to a walled compound."><span><small>06</small>At the compound</span></a>
+<a href="squad.webp" data-title="Squad formation" aria-label="Enlarge Squad formation"><img loading="lazy" src="squad.webp" alt="Eleven soldiers spread out beside a dirt road with team and role markers."><span><small>07</small>Squad formation</span></a>
+<a href="waypointsystem.webp" data-title="Waypoint planning" aria-label="Enlarge Waypoint planning"><img loading="lazy" src="waypointsystem.webp" alt="Alpha Team’s queued routes and diamond formation seen from above."><span><small>08</small>Waypoint planning</span></a>
+<a href="teaminbuilding.webp" data-title="Inside the house" aria-label="Enlarge Inside the house"><img loading="lazy" src="teaminbuilding.webp" alt="The hidden roof reveals three members of the command element inside."><span><small>09</small>Inside the house</span></a>
+<a href="enemyicon.webp" data-title="Enemy marker" aria-label="Enlarge Enemy marker"><img loading="lazy" src="enemyicon.webp" alt="A red diamond marks a rifleman near the road."><span><small>10</small>Enemy marker</span></a>
+<a href="Menu.webp" data-title="Main menu" aria-label="Enlarge Main menu"><img loading="lazy" src="Menu.webp" alt="Squad Actual version 0.1.0 title screen and game options."><span><small>11</small>Main menu</span></a>
 </div></section>
 <dialog id="viewer" aria-labelledby="shotName">
 <img alt="">
@@ -104,7 +109,7 @@ html:has(#viewer[open]){overflow:hidden}
    photo.src=card.href;
    photo.alt=card.querySelector('img').alt;
    box.querySelector('b').textContent=card.dataset.title;
-   box.querySelector('small').textContent='0'+(at+1)+' / 06';
+   box.querySelector('small').textContent=String(at+1).padStart(2,'0')+' / '+cards.length;
  }
  cards.forEach((card,n)=>card.onclick=e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||!box.showModal)return;

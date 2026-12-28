@@ -53,7 +53,6 @@ body.film{display:block}
 #player-view header{padding:18px 0;border-bottom:1px solid #f5ead333}
 #player-view h2{margin:0;font-size:clamp(34px,5vw,68px)}
 .filmrow{display:flex;align-items:baseline;justify-content:space-between;margin:5vh 0 3vh;gap:10px;flex-wrap:wrap}
-.filmrow small{font:12px monospace;letter-spacing:.14em;color:#e5ae88}
 #screen{aspect-ratio:16/9;background:#000;position:relative}
 #screen iframe,#screen button{display:block;width:100%;height:100%;position:absolute;inset:0;border:0}
 #screen button{background:linear-gradient(#0001,#0005),var(--poster) center/cover, url(contours.svg) center/cover #171b19;cursor:pointer}
@@ -72,7 +71,6 @@ body.gallery #player-view{display:none}
 .still{display:block;position:relative;overflow:hidden}
 .still img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .35s}
 .entry:hover img,.entry:focus-visible img{transform:scale(1.035)}
-.still time{position:absolute;bottom:12px;right:12px;padding:5px 9px;background:#080a0bdd;color:#fff;font:12px monospace}
 .caption{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #f5ead340;font:26px Georgia,serif}
 .caption small{font:11px monospace;text-transform:uppercase;letter-spacing:.1em;color:#e5ae88}
 @media(max-width:420px){#top span{gap:6px;font-size:clamp(8px,2.25vw,10px)}}
@@ -144,14 +142,14 @@ h1 svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:108px "Ti
 <a class="entry" href="#first-100-yards" data-video="35D-PquUR_k" data-title="First 100 Yards"><span class="still"><img src="first-100-yards.jpeg" alt="" width="2048" height="1177" style="height:100%;position:absolute;inset:0" onerror="this.style.opacity=0"></span>
 <span class="caption">First 100 Yards <small>View film →</small></span>
 <span class="film-description">The first moments of a new journey, captured through the chaos, pressure, and uncertainty of Day Zero.</span></a>
-<a class="entry" href="#turning-green" data-video="ku5b4Y2snSY" data-title="Turning Green"><span class="still"><img src="turning-green.webp" alt="" width="1920" height="1080"><time datetime="PT2M54S">02:54</time></span>
+<a class="entry" href="#turning-green" data-video="ku5b4Y2snSY" data-title="Turning Green"><span class="still"><img src="turning-green.webp" alt="" width="1920" height="1080"></span>
 <span class="caption">Turning Green <small>View film →</small></span>
 <span class="film-description">A cinematic look at the ceremony marking the completion of basic combat training.</span></a>
 </div>
 </section>
 <article id="player-view" aria-labelledby="film-title">
 <header><a href="#cinematography">← All films</a><a class="home-link" href="#top" aria-label="Studio home"><img class="mark" src="raven-mark.png" width="971" height="905" alt="">Studio <b class="bt">&lt;BT/&gt;</b></a></header>
-<div class="filmrow"><h2 id="film-title" tabindex="-1">Turning Green</h2><small>02:54</small></div>
+<div class="filmrow"><h2 id="film-title" tabindex="-1">Turning Green</h2></div>
 <div id="screen"><button type="button" aria-label="Play Turning Green"></button></div>
 <a class="watch" href="https://youtu.be/ku5b4Y2snSY" target="_blank" rel="noopener">Watch on YouTube ↗</a>
 </article>
@@ -180,7 +178,6 @@ function showFilm(){
   play.setAttribute('aria-label','Play '+title);
   play.style.setProperty('--poster','url("'+entry.querySelector('img').src+'")');
   document.getElementById('film-title').textContent=title;
-  document.querySelector('.filmrow small').textContent=entry.querySelector('time')?.textContent||'';
   document.querySelector('.watch').href='https://youtu.be/'+video;
  }
  document.body.classList.toggle('gallery',gallery);

@@ -14,7 +14,7 @@ body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z
 body::after{transform:rotate(180deg)}
 header,footer{display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,4vh,48px) 5vw;font:12px/1.5 monospace;letter-spacing:.13em;text-transform:uppercase}
 header span{display:flex;align-items:center;gap:12px}
-header span:before{content:"";width:7px;height:7px;background:#df9361;border-radius:50%}
+#films header span:before{content:"";width:7px;height:7px;background:#df9361;border-radius:50%}
 main{text-align:center;align-self:center;padding:30px 0}
 img{display:block;width:min(58vw,36vh,370px);height:auto;margin:0 auto}
 h1{font:normal clamp(20px,4.6vw,78px)/1.1 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;margin:clamp(24px,5vh,60px) 0 0;padding-left:.14em}
@@ -46,12 +46,12 @@ main img{width:min(50vw,29svh)}
 }
 
 nav a{color:#f5ead3;border-bottom:1px solid #df9361}
-#cinematography{display:none}
+#player-view{display:none}
 body.film{display:block}
 .film>main,.film>#studio,.film>header,.film>footer{display:none}
-.film #cinematography{display:block;width:min(90%,1140px);margin:auto;padding-bottom:40px}
-#cinematography header{padding:18px 0;border-bottom:1px solid #f5ead333}
-#cinematography h2{margin:0;font-size:clamp(34px,5vw,68px)}
+.film #player-view{display:block;width:min(90%,1140px);margin:auto;padding-bottom:40px}
+#player-view header{padding:18px 0;border-bottom:1px solid #f5ead333}
+#player-view h2{margin:0;font-size:clamp(34px,5vw,68px)}
 .filmrow{display:flex;align-items:baseline;justify-content:space-between;margin:5vh 0 3vh;gap:10px;flex-wrap:wrap}
 .filmrow small{font:12px monospace;letter-spacing:.14em;color:#e5ae88}
 #screen{aspect-ratio:16/9;background:#000;position:relative}
@@ -60,11 +60,31 @@ body.film{display:block}
 #screen button:before{content:"▶";display:grid;place-items:center;border:1px solid #fff9;color:#fff;background:#090b0b80;border-radius:50%;width:clamp(56px,8vw,90px);aspect-ratio:1;margin:auto;font-size:24px}
 #screen button:hover:before{background:#090b0bc9}
 .watch{font:12px monospace;color:#cbc6bb}
+
+.bt{font:1.15em monospace;letter-spacing:.02em;color:#e5ae88}
+#films{display:none}
+body.gallery #films{display:block;width:min(90%,1140px);margin:auto;padding-bottom:60px}
+body.gallery #player-view{display:none}
+#films header{padding:18px 0;border-bottom:1px solid #f5ead333}
+#films h2{font-size:clamp(28px,7vw,68px);margin:6vh 0 4vh}
+.reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.entry{display:block;max-width:600px}
+.still{display:block;position:relative;overflow:hidden}
+.still img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .35s}
+.entry:hover img,.entry:focus-visible img{transform:scale(1.035)}
+.still time{position:absolute;bottom:12px;right:12px;padding:5px 9px;background:#080a0bdd;color:#fff;font:12px monospace}
+.caption{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #f5ead340;font:26px Georgia,serif}
+.caption small{font:11px monospace;text-transform:uppercase;letter-spacing:.1em;color:#e5ae88}
+@media(max-width:420px){#top span{gap:6px;font-size:clamp(8px,2.25vw,10px)}}
+header .mark{width:clamp(32px,4vw,46px);height:auto;margin:0;flex:none}
+.home-link{gap:10px;white-space:nowrap}
+@media(max-width:420px){.home-link{gap:6px;font-size:11px}#films header span{font-size:8px}#top .mark{width:29px}}
+@media(max-width:350px){#films header span:before{display:none}#top a{font-size:10px}}
 </style>
 </head><body>
-<header id="top"><span>Independent creative studio</span><a href="#studio">About ↓</a></header>
+<header id="top"><span><img class="mark" src="raven-mark.png" width="971" height="905" alt="">Independent creative studio <b class="bt">&lt;BT/&gt;</b></span><a href="#studio">About ↓</a></header>
 <main>
-<img src="studio-raven.png" alt="Raven with contour-line feathers above &lt;BT/&gt;" width="971" height="1078">
+<img src="raven-mark.png" alt="Raven with contour-line feathers" width="971" height="905">
 <h1>Black Terrain <span>Studio</span></h1>
 <nav aria-label="Studio projects">
 <a href="#cinematography">Cinematography</a><span aria-hidden="true">/</span>
@@ -77,8 +97,16 @@ body.film{display:block}
 <p>Black Terrain Studio is an independent creative studio focused on cinematography, practical shooting, and game development.</p>
 <p>Our work ranges from documentaries and freelance video production to competitive shooting content and independent video games. We're drawn to untold stories, real-world experiences, and the creative freedom to bring ideas to life across different mediums.</p></div></section>
 <footer>© 2026 Black Terrain Studio<a href="#top">Back to top ↑</a></footer>
-<article id="cinematography" aria-labelledby="film-title">
-<header><a href="#top">← Studio</a><span>Cinematography</span></header>
+<section id="films" aria-labelledby="gallery-title">
+<header><a class="home-link" href="#top" aria-label="Studio home"><img class="mark" src="raven-mark.png" width="971" height="905" alt="">Studio <b class="bt">&lt;BT/&gt;</b></a><span>Black Terrain Studio</span></header>
+<h2 id="gallery-title">Cinematography</h2>
+<div class="reel">
+<a class="entry" href="#turning-green"><span class="still"><img src="turning-green.webp" alt="" width="1920" height="1080"><time datetime="PT2M54S">02:54</time></span>
+<span class="caption">Turning Green <small>View film →</small></span></a>
+</div>
+</section>
+<article id="player-view" aria-labelledby="film-title">
+<header><a href="#cinematography">← All films</a><a class="home-link" href="#top" aria-label="Studio home"><img class="mark" src="raven-mark.png" width="971" height="905" alt="">Studio <b class="bt">&lt;BT/&gt;</b></a></header>
 <div class="filmrow"><h2 id="film-title" tabindex="-1">Turning Green</h2><small>02:54</small></div>
 <div id="screen"><button type="button" aria-label="Play Turning Green"></button></div>
 <a class="watch" href="https://youtu.be/ku5b4Y2snSY" target="_blank" rel="noopener">Watch on YouTube ↗</a>
@@ -97,11 +125,13 @@ play.onclick=()=>{
  player.focus();
 };
 function showFilm(){
- const film=location.hash==='#cinematography';
- document.body.classList.toggle('film',film);
- document.title=film?'Turning Green | Black Terrain Studio':'Black Terrain Studio';
+ const gallery=location.hash==='#cinematography';
+ const film=location.hash==='#turning-green';
+ document.body.classList.toggle('gallery',gallery);
+ document.body.classList.toggle('film',film||gallery);
+ document.title=film?'Turning Green | Black Terrain Studio':gallery?'Cinematography | Black Terrain Studio':'Black Terrain Studio';
  if(!film) screenBox.replaceChildren(play);
- if(film||location.hash==='#top') window.scrollTo(0,0);
+ if(gallery||film||location.hash==='#top') window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',showFilm);
 showFilm();

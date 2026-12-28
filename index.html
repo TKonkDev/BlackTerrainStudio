@@ -56,7 +56,7 @@ body.film{display:block}
 .filmrow small{font:12px monospace;letter-spacing:.14em;color:#e5ae88}
 #screen{aspect-ratio:16/9;background:#000;position:relative}
 #screen iframe,#screen button{display:block;width:100%;height:100%;position:absolute;inset:0;border:0}
-#screen button{background:linear-gradient(#0001,#0005),url(turning-green.webp) center/cover;cursor:pointer}
+#screen button{background:linear-gradient(#0001,#0005),var(--poster) center/cover, url(contours.svg) center/cover #171b19;cursor:pointer}
 #screen button:before{content:"▶";display:grid;place-items:center;border:1px solid #fff9;color:#fff;background:#090b0b80;border-radius:50%;width:clamp(56px,8vw,90px);aspect-ratio:1;margin:auto;font-size:24px}
 #screen button:hover:before{background:#090b0bc9}
 .watch{font:12px monospace;color:#cbc6bb}
@@ -82,6 +82,12 @@ header .mark{width:clamp(32px,4vw,46px);height:auto;margin:0;flex:none}
 @media(max-width:350px){#films header span:before{display:none}#top a{font-size:10px}}
 h1{padding:0;margin:clamp(15px,3svh,42px) auto 0;width:min(96vw,70svh,820px);letter-spacing:0;text-transform:none}
 h1 svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:108px "Times New Roman","Liberation Serif",serif}
+.caption{gap:12px;flex-wrap:wrap;font-size:clamp(21px,2vw,26px)}
+.caption small{white-space:nowrap}
+.still{aspect-ratio:16/9;background:#171b19 url(contours.svg) center/cover}
+.caption em{display:block;font:12px/1.6 monospace;letter-spacing:.08em;color:#dbcfba;margin-top:5px}
+.still img{height:auto}
+.reel{align-items:start}
 </style>
 </head><body>
 <header id="top"><span><img class="mark" src="raven-mark.png" width="971" height="905" alt="">Independent creative studio <b class="bt">&lt;BT/&gt;</b></span><a href="#studio">About ↓</a></header>
@@ -131,7 +137,11 @@ h1 svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:108px "Ti
 <header><a class="home-link" href="#top" aria-label="Studio home"><img class="mark" src="raven-mark.png" width="971" height="905" alt="">Studio <b class="bt">&lt;BT/&gt;</b></a><span>Black Terrain Studio</span></header>
 <h2 id="gallery-title">Cinematography</h2>
 <div class="reel">
-<a class="entry" href="#turning-green"><span class="still"><img src="turning-green.webp" alt="" width="1920" height="1080"><time datetime="PT2M54S">02:54</time></span>
+<a class="entry" href="#alpha-bravo" data-video="x1HcTKe1BX8" data-title="Turning Green | Alpha &amp; Bravo Company"><span class="still"><img src="alpha-bravo.webp" alt="" width="1280" height="720"></span>
+<span class="caption"><span>Turning Green<em>Alpha &amp; Bravo Company</em></span><small>View film →</small></span></a>
+<a class="entry" href="#first-100-yards" data-video="35D-PquUR_k" data-title="First 100 Yards"><span class="still"><img src="first-100-yards.jpeg" alt="" width="2048" height="1177" style="height:100%;position:absolute;inset:0" onerror="this.style.opacity=0"></span>
+<span class="caption">First 100 Yards <small>View film →</small></span></a>
+<a class="entry" href="#turning-green" data-video="ku5b4Y2snSY" data-title="Turning Green"><span class="still"><img src="turning-green.webp" alt="" width="1920" height="1080"><time datetime="PT2M54S">02:54</time></span>
 <span class="caption">Turning Green <small>View film →</small></span></a>
 </div>
 </section>
@@ -146,21 +156,33 @@ const screenBox=document.getElementById('screen');
 const play=screenBox.querySelector('button');
 play.onclick=()=>{
  const player=document.createElement('iframe');
- player.title='Turning Green';
+ player.title=play.dataset.title;
  player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
  player.allowFullscreen=true;
  player.referrerPolicy='strict-origin-when-cross-origin';
- player.src='https://www.youtube-nocookie.com/embed/ku5b4Y2snSY?autoplay=1&playsinline=1';
+ player.src='https://www.youtube-nocookie.com/embed/'+play.dataset.video+'?autoplay=1&playsinline=1';
  screenBox.replaceChildren(player);
  player.focus();
 };
 function showFilm(){
  const gallery=location.hash==='#cinematography';
- const film=location.hash==='#turning-green';
+ const entry=Array.from(document.querySelectorAll('.reel .entry')).find(a=>a.hash===location.hash);
+ const film=Boolean(entry);
+ screenBox.replaceChildren(play);
+ if(entry){
+  const {video,title}=entry.dataset;
+  play.dataset.video=video;
+  play.dataset.title=title;
+  play.setAttribute('aria-label','Play '+title);
+  play.style.setProperty('--poster','url("'+entry.querySelector('img').src+'")');
+  document.getElementById('film-title').textContent=title;
+  document.querySelector('.filmrow small').textContent=entry.querySelector('time')?.textContent||'';
+  document.querySelector('.watch').href='https://youtu.be/'+video;
+ }
  document.body.classList.toggle('gallery',gallery);
  document.body.classList.toggle('film',film||gallery);
- document.title=film?'Turning Green | Black Terrain Studio':gallery?'Cinematography | Black Terrain Studio':'Black Terrain Studio';
- if(!film) screenBox.replaceChildren(play);
+ document.title=film?entry.dataset.title+' | Black Terrain Studio':gallery?'Cinematography | Black Terrain Studio':'Black Terrain Studio';
+
  if(gallery||film||location.hash==='#top') window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',showFilm);

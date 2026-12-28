@@ -26,7 +26,7 @@ a{display:inline-flex;align-items:center;min-height:46px;color:inherit;text-deco
 a:hover,a:focus-visible{color:#df9361}
 main{min-height:80svh;display:grid;align-content:center}
 nav{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,36px);margin-top:clamp(24px,5vh,64px)}
-nav button{background:none;border:0;padding:0 6px;min-height:46px;color:#b1b1ac;font:12px monospace;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
+nav button,nav a{background:none;border:0;padding:0 6px;min-height:46px;color:#b1b1ac;font:12px monospace;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
 nav span{color:#88765f}
 nav button:hover,nav button:focus-visible,nav button.active{color:#f5ead3}
 #notice{min-height:30px;color:#e5ae88;font:13px/1.6 monospace}
@@ -44,6 +44,22 @@ footer{letter-spacing:0}
 nav{flex-direction:column;gap:0}nav span{display:none}
 main img{width:min(50vw,29svh)}
 }
+
+nav a{color:#f5ead3;border-bottom:1px solid #df9361}
+#cinematography{display:none}
+body.film{display:block}
+.film>main,.film>#studio,.film>header,.film>footer{display:none}
+.film #cinematography{display:block;width:min(90%,1140px);margin:auto;padding-bottom:40px}
+#cinematography header{padding:18px 0;border-bottom:1px solid #f5ead333}
+#cinematography h2{margin:0;font-size:clamp(34px,5vw,68px)}
+.filmrow{display:flex;align-items:baseline;justify-content:space-between;margin:5vh 0 3vh;gap:10px;flex-wrap:wrap}
+.filmrow small{font:12px monospace;letter-spacing:.14em;color:#e5ae88}
+#screen{aspect-ratio:16/9;background:#000;position:relative}
+#screen iframe,#screen button{display:block;width:100%;height:100%;position:absolute;inset:0;border:0}
+#screen button{background:linear-gradient(#0001,#0005),url(turning-green.webp) center/cover;cursor:pointer}
+#screen button:before{content:"▶";display:grid;place-items:center;border:1px solid #fff9;color:#fff;background:#090b0b80;border-radius:50%;width:clamp(56px,8vw,90px);aspect-ratio:1;margin:auto;font-size:24px}
+#screen button:hover:before{background:#090b0bc9}
+.watch{font:12px monospace;color:#cbc6bb}
 </style>
 </head><body>
 <header id="top"><span>Independent creative studio</span><a href="#studio">About ↓</a></header>
@@ -51,7 +67,7 @@ main img{width:min(50vw,29svh)}
 <img src="studio-raven.png" alt="Raven with contour-line feathers above &lt;BT/&gt;" width="971" height="1078">
 <h1>Black Terrain <span>Studio</span></h1>
 <nav aria-label="Studio projects">
-<button type="button">Cinematography</button><span aria-hidden="true">/</span>
+<a href="#cinematography">Cinematography</a><span aria-hidden="true">/</span>
 <button type="button">Practical Shooting</button><span aria-hidden="true">/</span>
 <button type="button">Games</button>
 </nav>
@@ -61,7 +77,35 @@ main img{width:min(50vw,29svh)}
 <p>Black Terrain Studio is an independent creative studio focused on cinematography, practical shooting, and game development.</p>
 <p>Our work ranges from documentaries and freelance video production to competitive shooting content and independent video games. We're drawn to untold stories, real-world experiences, and the creative freedom to bring ideas to life across different mediums.</p></div></section>
 <footer>© 2026 Black Terrain Studio<a href="#top">Back to top ↑</a></footer>
+<article id="cinematography" aria-labelledby="film-title">
+<header><a href="#top">← Studio</a><span>Cinematography</span></header>
+<div class="filmrow"><h2 id="film-title" tabindex="-1">Turning Green</h2><small>02:54</small></div>
+<div id="screen"><button type="button" aria-label="Play Turning Green"></button></div>
+<a class="watch" href="https://youtu.be/ku5b4Y2snSY" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+</article>
 <script>
+const screenBox=document.getElementById('screen');
+const play=screenBox.querySelector('button');
+play.onclick=()=>{
+ const player=document.createElement('iframe');
+ player.title='Turning Green';
+ player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ player.allowFullscreen=true;
+ player.referrerPolicy='strict-origin-when-cross-origin';
+ player.src='https://www.youtube-nocookie.com/embed/ku5b4Y2snSY?autoplay=1&playsinline=1';
+ screenBox.replaceChildren(player);
+ player.focus();
+};
+function showFilm(){
+ const film=location.hash==='#cinematography';
+ document.body.classList.toggle('film',film);
+ document.title=film?'Turning Green | Black Terrain Studio':'Black Terrain Studio';
+ if(!film) screenBox.replaceChildren(play);
+ if(film||location.hash==='#top') window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showFilm);
+showFilm();
+
 const choices=document.querySelectorAll('nav button');
 const notice=document.getElementById('notice');
 for(const choice of choices){

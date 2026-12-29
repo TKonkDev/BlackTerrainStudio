@@ -114,10 +114,12 @@ h1 svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:108px "Ti
 <text id="signature" y="194" x="322.5 369.5 416.5 463.5 510.5 557.5" text-anchor="middle" style="font:26px Arial,sans-serif">STUDIO</text>
 </svg></h1>
 <script>
-(()=>{
+let introFrame;
+function playStudioIntro(){
+ cancelAnimationFrame(introFrame);
  const edges=document.getElementById('edges');
  edges.style.opacity=0;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches || (location.hash && location.hash!=='#top'))return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*x*(10+x*(-15+6*x))};
  const b=document.getElementById('initialB'),t=document.getElementById('initialT'),rest=document.getElementById('reveal'),studio=document.getElementById('signature');
  const start=performance.now();
@@ -130,10 +132,11 @@ h1 svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:108px "Ti
   edges.style.opacity=1-fade;
   rest.style.opacity=fade;
   studio.style.opacity=ease((ms-2040)/600);
-  if(ms<2640)requestAnimationFrame(draw);
+  if(ms<2640)introFrame=requestAnimationFrame(draw);
  }
- draw(start);
-})();
+ draw(reduced ? start+2640 : start);
+}
+if(!location.hash || location.hash==='#top')playStudioIntro();
 </script>
 <nav aria-label="Studio projects">
 <a href="#cinematography">Cinematography</a><span aria-hidden="true">/</span>
@@ -189,6 +192,7 @@ play.onclick=()=>{
  player.focus();
 };
 function showFilm(){
+ const returning=document.body.classList.contains('film');
  const gallery=location.hash==='#cinematography';
  const entry=Array.from(document.querySelectorAll('.reel .entry')).find(a=>a.hash===location.hash);
  const film=Boolean(entry);
@@ -206,6 +210,7 @@ function showFilm(){
  document.body.classList.toggle('film',film||gallery);
  document.title=film?entry.dataset.title+' | Black Terrain Studio':gallery?'Cinematography | Black Terrain Studio':'Black Terrain Studio';
 
+ if(returning && !gallery && !film && (!location.hash || location.hash==='#top'))playStudioIntro();
  if(gallery||film||location.hash==='#top') window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',showFilm);

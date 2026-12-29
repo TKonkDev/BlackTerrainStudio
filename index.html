@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Black Terrain Studio</title>
-<meta name="description" content="Black Terrain Studio is an independent creative studio focused on cinematography, practical shooting, and game development.">
+<meta name="description" content="Black Terrain Studio is an independent creative studio focused on cinematography and game development.">
 <link rel="icon" href="raven-icon.png">
 
 <style>
@@ -26,10 +26,8 @@ a{display:inline-flex;align-items:center;min-height:46px;color:inherit;text-deco
 a:hover,a:focus-visible{color:#df9361}
 main{min-height:80svh;display:grid;align-content:center}
 nav{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,36px);margin-top:clamp(24px,5vh,64px)}
-nav button,nav a{background:none;border:0;padding:0 6px;min-height:46px;color:#b1b1ac;font:12px monospace;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
+nav a{background:none;border:0;padding:0 6px;min-height:46px;color:#b1b1ac;font:12px monospace;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
 nav span{color:#88765f}
-nav button:hover,nav button:focus-visible,nav button.active{color:#f5ead3}
-#notice{min-height:30px;color:#e5ae88;font:13px/1.6 monospace}
 #studio{
   border-top:1px solid #f5ead32b;
   background:linear-gradient(rgba(5,8,9,.46),rgba(5,8,9,.62)),url("StudioPixel.png") center center/cover no-repeat #080b0d;
@@ -123,14 +121,12 @@ h1 svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:108px "Ti
 </script>
 <nav aria-label="Studio projects">
 <a href="#cinematography">Cinematography</a><span aria-hidden="true">/</span>
-<button type="button">Practical Shooting</button><span aria-hidden="true">/</span>
-<button type="button">Games</button>
+<a href="games.html">Games</a>
 </nav>
-<div id="notice" role="status"></div>
 </main>
 <section id="studio" aria-labelledby="about"><div><h2 id="about">About Black Terrain Studio</h2>
-<p>Black Terrain Studio is an independent creative studio focused on cinematography, practical shooting, and game development.</p>
-<p>Our work ranges from documentaries and freelance video production to competitive shooting content and independent video games. We're drawn to untold stories, real-world experiences, and the creative freedom to bring ideas to life across different mediums.</p></div></section>
+<p>Black Terrain Studio is an independent creative studio focused on cinematography and game development.</p>
+<p>We make documentaries and independent games, and take on freelance video projects. We're drawn to untold stories, real-world experiences, and the creative freedom to bring ideas to life across different mediums.</p></div></section>
 <footer>© 2026 Black Terrain Studio<a href="#top">Back to top ↑</a></footer>
 <section id="films" aria-labelledby="gallery-title">
 <header><a class="home-link" href="#top" aria-label="Studio home"><img class="mark" src="raven-mark.png" width="971" height="905" alt="">Studio <b class="bt">&lt;BT/&gt;</b></a><span>Black Terrain Studio</span></header>
@@ -189,12 +185,4 @@ function showFilm(){
 window.addEventListener('hashchange',showFilm);
 showFilm();
 
-const choices=document.querySelectorAll('nav button');
-const notice=document.getElementById('notice');
-for(const choice of choices){
-  choice.addEventListener('click',()=>{
-    for(const item of choices)item.classList.toggle('active',item===choice);
-    notice.textContent=choice.textContent+' — Coming soon';
-  });
-}
 </script></body></html>

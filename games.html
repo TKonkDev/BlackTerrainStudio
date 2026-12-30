@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Third Floor | Black Terrain Studio</title><link rel="icon" href="raven-icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e100f;color:#f4ead5;font-family:Georgia,serif}
-.hero{background:linear-gradient(#080908bb,transparent 25%,transparent 72%,#0e100f),linear-gradient(90deg,#080a09fa,#090b0acc 37%,transparent 80%),url(balcony.webp) center/cover}
+.hero{background:linear-gradient(#080908bb,transparent 25%,transparent 72%,#0e100f),linear-gradient(90deg,#080a09fa,#090b0acc 37%,transparent 80%),url(balcony-dof-v2.webp) center/cover}
 .wrap{width:min(89%,1440px);margin:auto}
 header,a,.label,figcaption,button,footer{font:14px/1.5 monospace;text-transform:uppercase;letter-spacing:.12em}
 header,footer{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4ead540;padding:18px 0}
@@ -14,31 +14,29 @@ p{font-size:clamp(20px,1.85vw,32px);line-height:1.4;margin:0}
 aside{color:#c1bdb3;font:17px/1.6 Arial,sans-serif;margin-top:30px}
 h2{display:flex;align-items:center;gap:34px;font-weight:400;font-size:clamp(32px,3.5vw,60px);margin:24px 0 32px}
 h2:after{content:"";height:1px;background:#f4ead540;flex:1}
-section{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}figure{margin:0;min-width:0}
+section{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}figure{margin:0;min-width:0}
 button{display:block;padding:0;border:none;background:none;color:inherit;cursor:pointer}figure button{width:100%;overflow:hidden;cursor:zoom-in}
 figure img{display:block;width:100%;transition:transform .35s}figure button:hover img{transform:scale(1.035)}
 figcaption{margin-top:14px}footer{margin-top:64px;border:0;border-top:1px solid #f4ead540;color:#c1bdb3}
 dialog{background:#101210;border:0;color:#f4ead5;padding:14px;width:min(94vw,1080px)}dialog::backdrop{background:#000e}dialog img{display:block;width:100%;max-height:72svh;object-fit:contain}dialog button{margin:0 0 12px auto;min-height:36px}
 @media(max-width:720px){header,a,footer{font-size:11px;letter-spacing:.06em}header img{width:32px}a{gap:6px}header span{font-size:0}header span:after{content:'Games';font-size:12px}
-.hero{background:linear-gradient(#090b0a65,#090b0a2b 30%,#090b0adc 66%,#0e100f),url(balcony.webp) 69% top/auto 100% no-repeat}
+.hero{background:linear-gradient(#090b0a65,#090b0a2b 30%,#090b0adc 66%,#0e100f),url(balcony-dof-v2.webp) 69% top/auto 100% no-repeat}
 article{padding:155px 0 50px}h1{font-size:15vw}aside{font-size:15px;margin-top:22px}section{grid-template-columns:1fr;gap:32px}figcaption{font-size:12px}h2{gap:15px}}
 figure img{height:auto;aspect-ratio:16/9;object-fit:cover}section{row-gap:36px}
-@media(min-width:721px){figure:last-child{grid-column:1/-1;width:66%;justify-self:center}}
+
 dialog{width:min(95vw,1600px)}dialog img{max-height:80svh}
-</style></head><body>
+@media(min-width:721px){figure:first-child{grid-column:1/-1;width:min(100%,960px);justify-self:center}}</style></head><body>
 <div class="hero"><div class="wrap">
 <header><a href="index.html#top"><img src="raven-mark.png" alt="">Studio <b>&lt;BT/&gt;</b></a><span>Black Terrain / Games</span></header>
 <article><div class="label">In development</div><h1>THE THIRD<br>FLOOR</h1>
 <p>Fourteen days of quarantine. An empty barracks.<br>Two voices outside your door at 2:47 AM.</p>
 <aside>First-person psychological horror inspired by actual events.</aside></article></div></div>
 <main class="wrap"><h2>Early Concept Art</h2><section>
-<figure><button aria-label="Enlarge Room 317"><img loading="lazy" width="1672" height="941" src="room.webp" alt="Morning light through the blinds across two beds"></button><figcaption>01 / Room 317</figcaption></figure>
-<figure><button aria-label="Enlarge The Courtyard"><img loading="lazy" width="1672" height="941" src="courtyard.webp" alt="A masked soldier crossing the foggy courtyard"></button><figcaption>02 / The Courtyard</figcaption></figure>
-<figure><button aria-label="Enlarge Monday Morning"><img loading="lazy" width="1672" height="941" src="classroom.webp" alt="A masked classmate turns toward you"></button><figcaption>03 / Monday Morning</figcaption></figure>
-<figure><button aria-label="Enlarge Golden Hour"><img loading="lazy" width="1672" height="941" src="sunset.webp" alt="A student carries dinner along the balcony at sunset"></button><figcaption>04 / Golden Hour</figcaption></figure>
-<figure><button aria-label="Enlarge Laundry Room"><img loading="lazy" width="1672" height="941" src="laundry.webp" alt="A basket under fluorescent lights in the empty laundry room"></button><figcaption>05 / Laundry Room</figcaption></figure>
-<figure><button aria-label="Enlarge After the Rain"><img loading="lazy" width="1672" height="941" src="rain.webp" alt="Light reflects on wet concrete beside an abandoned meal"></button><figcaption>06 / After the Rain</figcaption></figure>
-<figure><button aria-label="Enlarge 2:47 AM"><img loading="lazy" width="1672" height="941" src="0247.webp" alt="Two shadows pass behind the blinds as seen from bed"></button><figcaption>07 / 2:47 AM</figcaption></figure>
+<figure><button aria-label="Enlarge Room 317"><img width="1672" height="941" src="room317-morning.png" alt="Morning sunlight filters through the blinds across two beds and a breakfast table"></button><figcaption>01 / Room 317</figcaption></figure>
+<figure><button aria-label="Enlarge The Courtyard"><img loading="lazy" width="1672" height="941" src="courtyard-dof-v2.webp" alt="A masked soldier crossing the foggy courtyard"></button><figcaption>02 / The Courtyard</figcaption></figure>
+<figure><button aria-label="Enlarge Golden Hour"><img loading="lazy" width="1672" height="941" src="sunset-dof-v2.webp" alt="A student carries dinner along the balcony at sunset"></button><figcaption>03 / Golden Hour</figcaption></figure>
+<figure><button aria-label="Enlarge Laundry Room"><img loading="lazy" width="1672" height="941" src="laundry-dof-v2.webp" alt="A basket under fluorescent lights in the empty laundry room"></button><figcaption>04 / Laundry Room</figcaption></figure>
+<figure><button aria-label="Enlarge After the Rain"><img loading="lazy" width="1672" height="941" src="rain-dof-v2.webp" alt="Light reflects on wet concrete beside an abandoned meal"></button><figcaption>05 / After the Rain</figcaption></figure>
 </section><footer>© Black Terrain Studio<a href="index.html#top">Back to Studio ↑</a></footer></main>
 <dialog aria-label="Concept art"><button>Close ×</button><img alt=""></dialog>
 <script>

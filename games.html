@@ -24,14 +24,27 @@ dialog{background:#101210;border:0;color:#f4ead5;padding:14px;width:min(94vw,108
 article{padding:155px 0 50px}h1{font-size:15vw}aside{font-size:15px;margin-top:22px}section{grid-template-columns:1fr;gap:32px}figcaption{font-size:12px}h2{gap:15px}}
 figure img{height:auto;aspect-ratio:16/9;object-fit:cover}section{row-gap:36px}
 
+.teaser{margin:0 0 64px}
+.teaser-frame{position:relative;aspect-ratio:16/9;max-width:960px;margin:0 auto;background:#080908;border:1px solid #f4ead540}
+.teaser-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.teaser-details{display:flex;justify-content:space-between;align-items:center;gap:18px;max-width:960px;margin:14px auto 0}
+.teaser-details p{font:15px/1.5 Arial,sans-serif;color:#c1bdb3}
+.teaser-details a{font-size:12px;color:#e3ad85;white-space:nowrap}
+@media(max-width:720px){.teaser{margin-bottom:42px}.teaser-details{display:block}.teaser-details a{white-space:normal}}
 dialog{width:min(95vw,1600px)}dialog img{max-height:80svh}
 @media(min-width:721px){figure:first-child{grid-column:1/-1;width:min(100%,960px);justify-self:center}}</style></head><body>
 <div class="hero"><div class="wrap">
 <header><a href="index.html#top"><img src="raven-mark.png" alt="">Studio <b>&lt;BT/&gt;</b></a><span>Black Terrain / Games</span></header>
-<article><div class="label">In development</div><h1>THE THIRD<br>FLOOR</h1>
+<article><div class="label">Demo coming soon</div><h1>THE THIRD<br>FLOOR</h1>
 <p>You weren't the only one who heard it.<br>You won't be the last.</p>
 <aside>First-person psychological horror inspired by actual events.</aside></article></div></div>
-<main class="wrap"><h2>Early Concept Art</h2><section>
+<main class="wrap">
+<div class="teaser" aria-labelledby="teaser-title">
+<h2 id="teaser-title">Official Gameplay Teaser</h2>
+<div class="teaser-frame"><iframe src="https://www.youtube-nocookie.com/embed/GyBpSz2h6V4" title="The Third Floor — Official Gameplay Teaser" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="teaser-details"><p>The demo is playable and currently undergoing polish. Footage from the development build; visuals, audio, and gameplay are subject to change.</p><a href="https://www.youtube.com/watch?v=GyBpSz2h6V4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+</div>
+<h2>Early Concept Art</h2><section>
 <figure><button aria-label="Enlarge Room 317"><img width="1672" height="941" src="room317-morning.png" alt="Morning sunlight filters through the blinds across two beds and a breakfast table"></button><figcaption>01 / Room 317</figcaption></figure>
 <figure><button aria-label="Enlarge The Courtyard"><img loading="lazy" width="1672" height="941" src="courtyard-dof-v2.webp" alt="A masked soldier crossing the foggy courtyard"></button><figcaption>02 / The Courtyard</figcaption></figure>
 <figure><button aria-label="Enlarge Golden Hour"><img loading="lazy" width="1672" height="941" src="sunset-dof-v2.webp" alt="A student carries dinner along the balcony at sunset"></button><figcaption>03 / Golden Hour</figcaption></figure>

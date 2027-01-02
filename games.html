@@ -26,7 +26,11 @@ figure img{height:auto;aspect-ratio:16/9;object-fit:cover}section{row-gap:36px}
 
 .teaser{margin:0 0 64px}
 .teaser-frame{position:relative;aspect-ratio:16/9;max-width:960px;margin:0 auto;background:#080908;border:1px solid #f4ead540}
-.teaser-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.teaser-frame iframe,.teaser-frame button{display:block;position:absolute;inset:0;width:100%;height:100%;border:0}
+.teaser-frame button{background:linear-gradient(#0001,#0005),url(third-floor-teaser.png) center/cover;cursor:pointer}
+.teaser-frame button:before{content:"▶";display:grid;place-items:center;border:1px solid #fff9;color:#fff;background:#090b0b80;border-radius:50%;width:clamp(56px,8vw,90px);aspect-ratio:1;margin:auto;font-size:24px}
+.teaser-frame button:hover:before,.teaser-frame button:focus-visible:before{background:#090b0be0;border-color:#fff}
+.teaser-frame button:focus-visible{outline:2px solid #e3ad85;outline-offset:3px}
 .teaser-details{display:flex;justify-content:space-between;align-items:center;gap:18px;max-width:960px;margin:14px auto 0}
 .teaser-details p{font:15px/1.5 Arial,sans-serif;color:#c1bdb3}
 .teaser-details a{font-size:12px;color:#e3ad85;white-space:nowrap}
@@ -41,7 +45,7 @@ dialog{width:min(95vw,1600px)}dialog img{max-height:80svh}
 <main class="wrap">
 <div class="teaser" aria-labelledby="teaser-title">
 <h2 id="teaser-title">Official Gameplay Teaser</h2>
-<div class="teaser-frame"><iframe src="https://www.youtube-nocookie.com/embed/GyBpSz2h6V4" title="The Third Floor — Official Gameplay Teaser" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="teaser-frame" id="teaser-screen"><button type="button" aria-label="Play The Third Floor gameplay teaser"></button></div>
 <div class="teaser-details"><p>The demo is playable and currently undergoing polish. Footage from the development build; visuals, audio, and gameplay are subject to change.</p><a href="https://www.youtube.com/watch?v=GyBpSz2h6V4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
 </div>
 <h2>Early Concept Art</h2><section>
@@ -53,6 +57,17 @@ dialog{width:min(95vw,1600px)}dialog img{max-height:80svh}
 </section><footer>© Black Terrain Studio<a href="index.html#top">Back to Studio ↑</a></footer></main>
 <dialog aria-label="Concept art"><button>Close ×</button><img alt=""></dialog>
 <script>
+const teaserScreen=document.getElementById('teaser-screen');
+teaserScreen.querySelector('button').addEventListener('click',()=>{
+ const player=document.createElement('iframe');
+ player.title='The Third Floor — Official Gameplay Teaser';
+ player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ player.allowFullscreen=true;
+ player.referrerPolicy='strict-origin-when-cross-origin';
+ player.src='https://www.youtube-nocookie.com/embed/GyBpSz2h6V4?autoplay=1&playsinline=1';
+ teaserScreen.replaceChildren(player);
+ player.focus();
+});
 const box=document.querySelector('dialog'),image=box.querySelector('img');
 document.querySelectorAll('figure button').forEach(btn=>btn.onclick=()=>{image.src=btn.firstElementChild.src;image.alt=btn.firstElementChild.alt;box.showModal()});
 box.onclick=()=>box.close();
